@@ -2,80 +2,90 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
         body { 
-            background: #1e1e1e; 
-            color: #eee; 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            padding: 6px; 
-            margin: 0;
+            background: #0f0f11; /* Очень глубокий темный фон */
+            color: #e0e0e0; 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+            padding: 10px; 
+            margin: 0 auto;
+            max-width: 260px; /* Узкая колонка */
             font-size: 12px;
+            -webkit-font-smoothing: antialiased;
         }
         
-        h3 { margin: 0 0 8px 0; font-size: 13px; text-align: center; color: #fff; font-weight: 600;}
+        h3 { 
+            margin: 0 0 14px 0; 
+            font-size: 11px; 
+            font-weight: 600; 
+            text-align: center; 
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
 
-        /* Компактный блок монитора */
+        /* Монитор - минимализм */
         .monitor {
-            background: #121212;
-            border: 1px solid #333;
-            border-radius: 6px;
-            padding: 6px 8px;
-            margin-bottom: 8px;
+            background: #17171a;
+            border: 1px solid #26262a;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 16px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 4px 12px rgba(0,0,0,0.4);
         }
         
         .monitor-title {
             font-size: 9px;
-            color: #777;
+            font-weight: 700;
+            color: #555;
             text-transform: uppercase;
             letter-spacing: 1px;
             text-align: center;
-            margin-bottom: 4px;
-            border-bottom: 1px solid #333;
-            padding-bottom: 2px;
+            margin-bottom: 8px;
         }
 
-        /* Строка с именами */
         .mon-names {
             display: flex;
             justify-content: space-between;
-            font-weight: bold;
-            font-size: 13px;
-            line-height: 1.1;
+            font-weight: 600;
+            font-size: 11px;
+            line-height: 1.2;
+            margin-bottom: 2px;
         }
-        .mon-red { color: #ff5252; }
-        .mon-blue { color: #448aff; }
+        .mon-red { color: #ff6b6b; }
+        .mon-blue { color: #5b9bff; }
 
-        /* Строка с регионами */
         .mon-regions {
             display: flex;
             justify-content: space-between;
-            font-size: 10px;
-            color: #888;
-            margin-bottom: 4px;
+            font-size: 9px;
+            color: #666;
+            margin-bottom: 8px;
         }
 
-        /* Строка с центральными данными */
         .mon-center-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12px;
-            border-top: 1px solid #2a2a2a;
-            padding-top: 4px;
+            font-size: 11px;
+            border-top: 1px solid #26262a;
+            padding-top: 8px;
         }
-        .mon-bout { font-weight: bold; color: #fff; }
-        .mon-weight { color: #ffca28; font-weight: bold; }
-        .mon-round { color: #ffca28; font-weight: bold; }
+        .mon-bout { font-weight: 600; color: #ccc; }
+        .mon-weight { color: #d4af37; font-weight: 600; } /* Золотой акцент */
+        .mon-round { color: #d4af37; font-weight: 600; }
 
         .monitor-hidden { 
             text-align: center; 
-            color: #ff5252; 
-            font-weight: bold; 
-            font-size: 10px;
+            color: #ff6b6b; 
+            font-weight: 600; 
+            font-size: 9px;
             display: none; 
-            margin-top: 4px;
-            background: rgba(255, 82, 82, 0.1);
-            padding: 2px;
+            margin-top: 6px;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 3px;
             border-radius: 4px;
         }
 
@@ -87,44 +97,81 @@
             margin-bottom: 6px;
         }
 
+        /* Стиль кнопок - "Плоский" и строгий */
         button { 
             width: 100%; 
             padding: 10px 4px; 
-            font-size: 12px;  
+            font-size: 11px;  
+            font-weight: 500;
             cursor: pointer;
-            border: none; 
-            border-radius: 4px; 
-            font-weight: bold;
+            border: 1px solid #333;
+            border-radius: 6px; 
             white-space: nowrap; 
-            color: white;
-            transition: opacity 0.2s;
+            color: #aaa;
+            background: transparent;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
         }
-        button:active { opacity: 0.7; }
+
+        /* Ховер и нажатие */
+        button:hover {
+            border-color: #555;
+            color: #fff;
+        }
+
+        button:active { 
+            background: #222;
+            transform: scale(0.98); 
+        }
 
         .full-width { grid-column: span 2; }
 
-        #btn-next-bout  { background: #d32f2f; padding: 12px 4px; font-size: 14px;}
-        #btn-prev-bout  { background: #b71c1c; }
-        #btn-next-round { background: #0288d1; }
-        #btn-prev-round { background: #01579b; }
-        #btn-reset-round{ background: #f57c00; }
-        #btn-toggle-overlay { background: #388e3c; margin-top: 4px; }
+        /* Главная кнопка - темная с красным свечением */
+        #btn-next-bout  { 
+            border-color: #ff3b30;
+            color: #ff3b30;
+            padding: 12px 4px; 
+            font-size: 12px; 
+            font-weight: 700; 
+            box-shadow: 0 0 10px rgba(255, 59, 48, 0.1);
+        }
+        #btn-next-bout:hover {
+            background: rgba(255, 59, 48, 0.1);
+            box-shadow: 0 0 15px rgba(255, 59, 48, 0.2);
+        }
+        
+        #btn-next-round { border-color: #3a3a3c; color: #fff;}
+        #btn-prev-round { border-color: #3a3a3c; }
+
+        #btn-prev-bout  { border-color: #3a3a3c; }
+        #btn-reset-round{ border-color: #3a3a3c; }
+        
+        #btn-toggle-overlay { 
+            border-color: #3a3a3c;
+            color: #888;
+        }
+        #btn-toggle-overlay:hover {
+            color: #fff;
+        }
 
         .status { 
-            margin-top: 6px; 
-            font-size: 10px; 
-            color: #888; 
+            margin-top: 10px; 
+            font-size: 9px; 
+            font-weight: 500;
+            color: #555; 
             text-align: center;
             height: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
     </style>
 </head>
 <body>
-    <h3>Управление трансляцией</h3>
+    <h3>Control</h3>
 
-    <!-- КОМПАКТНЫЙ МОНИТОР ЭФИРА -->
+    <!-- МОНИТОР ЭФИРА -->
     <div class="monitor">
-        <div class="monitor-title">В эфире</div>
+        <div class="monitor-title">Live</div>
         
         <div class="mon-names">
             <span class="mon-red" id="mon-red">—</span>
@@ -136,47 +183,47 @@
         </div>
         
         <div class="mon-center-row">
-            <span class="mon-bout" id="mon-bout">БОЙ —</span>
+            <span class="mon-bout" id="mon-bout">BOUT —</span>
             <span class="mon-weight" id="mon-weight">—</span>
-            <span class="mon-round" id="mon-round">РАУНД —</span>
+            <span class="mon-round" id="mon-round">RD —</span>
         </div>
 
-        <div class="monitor-hidden" id="mon-hidden">⚠️ ПЛАШКИ СКРЫТЫ</div>
+        <div class="monitor-hidden" id="mon-hidden">HIDDEN</div>
     </div>
 
     <!-- КНОПКИ -->
     <div class="grid">
-        <button id="btn-next-bout" class="full-width">СЛЕДУЮЩИЙ БОЙ</button>
+        <button id="btn-next-bout" class="full-width">NEXT BOUT</button>
         
-        <button id="btn-next-round">Раунд +1</button>
-        <button id="btn-prev-round">Раунд -1</button>
+        <button id="btn-next-round">RD +1</button>
+        <button id="btn-prev-round">RD -1</button>
         
-        <button id="btn-prev-bout">Пред. бой</button>
-        <button id="btn-reset-round">Сброс раунда</button>
+        <button id="btn-prev-bout">PREV BOUT</button>
+        <button id="btn-reset-round">RESET RD</button>
         
-        <button id="btn-toggle-overlay" class="full-width">Скрыть/Показать плашки</button>
+        <button id="btn-toggle-overlay" class="full-width">HIDE / SHOW</button>
     </div>
 
-    <div class="status" id="status">Готово</div>
+    <div class="status" id="status">READY</div>
 
     <script>
-        const API_URL = 'https://script.google.com/macros/s/AKfycbwYoTvC2zHZ7MCZVnQcZa0AkZXuwDin0tAbjH_Mwjex3kVRTeOIxStTppf5dyes8BLe/exec'; // Не забудьте вставить URL!
+        const API_URL = 'https://script.google.com/macros/s/AKfycbwYoTvC2zHZ7MCZVnQcZa0AkZXuwDin0tAbjH_Mwjex3kVRTeOIxStTppf5dyes8BLe/exec'; 
         
         async function sendCommand(action) {
             const statusEl = document.getElementById('status');
-            statusEl.textContent = 'Отправка...';
-            statusEl.style.color = '#f57c00';
+            statusEl.textContent = 'SENDING...';
+            statusEl.style.color = '#d4af37';
             
             try {
                 await fetch(API_URL + '?action=' + action + '&t=' + Date.now());
-                statusEl.textContent = 'Успешно';
+                statusEl.textContent = 'DONE';
                 statusEl.style.color = '#4caf50';
                 setTimeout(fetchMonitorData, 500); 
             } catch (e) {
-                statusEl.textContent = 'Ошибка сети!';
-                statusEl.style.color = '#ff5252';
+                statusEl.textContent = 'ERROR';
+                statusEl.style.color = '#ff3b30';
             }
-            setTimeout(() => { statusEl.textContent = ''; }, 2000);
+            setTimeout(() => { statusEl.textContent = 'READY'; statusEl.style.color = '#555'; }, 2000);
         }
         
         async function fetchMonitorData() {
@@ -189,7 +236,7 @@
                 document.getElementById('mon-red-region').textContent = d.redRegion || '';
                 document.getElementById('mon-blue-region').textContent = d.blueRegion || '';
                 
-                document.getElementById('mon-bout').textContent = 'БОЙ ' + d.bout;
+                document.getElementById('mon-bout').textContent = 'BOUT ' + d.bout;
                 
                 let weightText = String(d.weight || '').trim();
                 if (weightText !== '' && !weightText.toLowerCase().includes('кг')) {
@@ -200,14 +247,12 @@
                     weightText = weightText.replace(/кг/gi, 'КГ');
                 }
                 document.getElementById('mon-weight').textContent = weightText.toUpperCase();
-                document.getElementById('mon-round').textContent = 'РАУНД ' + d.round + '/' + d.maxRounds;
+                document.getElementById('mon-round').textContent = 'RD ' + d.round + '/' + d.maxRounds;
                 
                 const hiddenEl = document.getElementById('mon-hidden');
                 hiddenEl.style.display = (d.visible === false) ? 'block' : 'none';
                 
-            } catch (e) {
-                console.error('Ошибка монитора:', e);
-            }
+            } catch (e) {}
         }
         
         document.getElementById('btn-next-bout').onclick  = () => sendCommand('nextBout');
