@@ -2,23 +2,26 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
+        /* Убираем стандартные отступы, делаем фон */
         body { 
-            background: #0f0f11; /* Очень глубокий темный фон */
+            background: #0f0f11; 
             color: #e0e0e0; 
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
-            padding: 10px; 
-            margin: 0 auto;
-            max-width: 260px; /* Узкая колонка */
+            padding: 8px; 
+            margin: 0;
+            width: 100%;
+            box-sizing: border-box;
             font-size: 12px;
             -webkit-font-smoothing: antialiased;
         }
         
         h3 { 
-            margin: 0 0 14px 0; 
-            font-size: 11px; 
+            margin: 0 0 10px 0; 
+            font-size: 10px; 
             font-weight: 600; 
             text-align: center; 
             color: #666;
@@ -26,62 +29,72 @@
             letter-spacing: 2px;
         }
 
-        /* Монитор - минимализм */
+        /* Монитор */
         .monitor {
             background: #17171a;
             border: 1px solid #26262a;
             border-radius: 8px;
-            padding: 10px 12px;
-            margin-bottom: 16px;
+            padding: 8px;
+            margin-bottom: 12px;
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 4px 12px rgba(0,0,0,0.4);
         }
         
         .monitor-title {
-            font-size: 9px;
+            font-size: 8px;
             font-weight: 700;
             color: #555;
             text-transform: uppercase;
             letter-spacing: 1px;
             text-align: center;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
+        /* Имена и регионы */
         .mon-names {
             display: flex;
             justify-content: space-between;
             font-weight: 600;
-            font-size: 11px;
-            line-height: 1.2;
+            font-size: 10px;
+            line-height: 1.1;
             margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .mon-red { color: #ff6b6b; }
-        .mon-blue { color: #5b9bff; }
+        .mon-blue { color: #5b9bff; text-align: right;}
 
         .mon-regions {
             display: flex;
             justify-content: space-between;
-            font-size: 9px;
+            font-size: 8px;
             color: #666;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
+        /* Центральная инфа */
         .mon-center-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 11px;
+            font-size: 10px;
             border-top: 1px solid #26262a;
-            padding-top: 8px;
+            padding-top: 6px;
+            flex-wrap: wrap; /* Позволяет переноситься, если совсем тесно */
+            gap: 4px;
         }
         .mon-bout { font-weight: 600; color: #ccc; }
-        .mon-weight { color: #d4af37; font-weight: 600; } /* Золотой акцент */
-        .mon-round { color: #d4af37; font-weight: 600; }
+        .mon-weight { color: #d4af37; font-weight: 600; text-align: center; flex-grow: 1; }
+        .mon-round { color: #d4af37; font-weight: 600; text-align: right; }
 
         .monitor-hidden { 
             text-align: center; 
             color: #ff6b6b; 
             font-weight: 600; 
-            font-size: 9px;
+            font-size: 8px;
             display: none; 
             margin-top: 6px;
             background: rgba(255, 107, 107, 0.1);
@@ -93,15 +106,15 @@
         .grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            margin-bottom: 6px;
+            gap: 5px;
+            margin-bottom: 5px;
         }
 
-        /* Стиль кнопок - "Плоский" и строгий */
+        /* Стиль кнопок */
         button { 
             width: 100%; 
-            padding: 10px 4px; 
-            font-size: 11px;  
+            padding: 8px 2px; 
+            font-size: 10px;  
             font-weight: 500;
             cursor: pointer;
             border: 1px solid #333;
@@ -111,9 +124,10 @@
             background: transparent;
             transition: all 0.2s ease;
             -webkit-tap-highlight-color: transparent;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* Ховер и нажатие */
         button:hover {
             border-color: #555;
             color: #fff;
@@ -126,41 +140,31 @@
 
         .full-width { grid-column: span 2; }
 
-        /* Главная кнопка - темная с красным свечением */
         #btn-next-bout  { 
             border-color: #ff3b30;
             color: #ff3b30;
-            padding: 12px 4px; 
-            font-size: 12px; 
+            padding: 10px 2px; 
+            font-size: 11px; 
             font-weight: 700; 
             box-shadow: 0 0 10px rgba(255, 59, 48, 0.1);
         }
         #btn-next-bout:hover {
             background: rgba(255, 59, 48, 0.1);
-            box-shadow: 0 0 15px rgba(255, 59, 48, 0.2);
         }
         
-        #btn-next-round { border-color: #3a3a3c; color: #fff;}
+        #btn-next-round { border-color: #3a3a3c; color: #fff; }
         #btn-prev-round { border-color: #3a3a3c; }
-
         #btn-prev-bout  { border-color: #3a3a3c; }
         #btn-reset-round{ border-color: #3a3a3c; }
-        
-        #btn-toggle-overlay { 
-            border-color: #3a3a3c;
-            color: #888;
-        }
-        #btn-toggle-overlay:hover {
-            color: #fff;
-        }
+        #btn-toggle-overlay { border-color: #3a3a3c; color: #888; }
 
         .status { 
-            margin-top: 10px; 
-            font-size: 9px; 
+            margin-top: 8px; 
+            font-size: 8px; 
             font-weight: 500;
             color: #555; 
             text-align: center;
-            height: 12px;
+            height: 10px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
@@ -169,7 +173,6 @@
 <body>
     <h3>Control</h3>
 
-    <!-- МОНИТОР ЭФИРА -->
     <div class="monitor">
         <div class="monitor-title">Live</div>
         
@@ -179,7 +182,7 @@
         </div>
         <div class="mon-regions">
             <span id="mon-red-region"></span>
-            <span id="mon-blue-region" style="text-align: right;"></span>
+            <span id="mon-blue-region"></span>
         </div>
         
         <div class="mon-center-row">
@@ -191,16 +194,12 @@
         <div class="monitor-hidden" id="mon-hidden">HIDDEN</div>
     </div>
 
-    <!-- КНОПКИ -->
     <div class="grid">
         <button id="btn-next-bout" class="full-width">NEXT BOUT</button>
-        
         <button id="btn-next-round">RD +1</button>
         <button id="btn-prev-round">RD -1</button>
-        
         <button id="btn-prev-bout">PREV BOUT</button>
         <button id="btn-reset-round">RESET RD</button>
-        
         <button id="btn-toggle-overlay" class="full-width">HIDE / SHOW</button>
     </div>
 
