@@ -2,11 +2,12 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Подключаем шрифты для обеих тем -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* --- БАЗОВЫЕ НАСТРОЙКИ (ТЕМА 1: CLASSIC DARK) --- */
-        :root {
+        /* --- ТЕМА 1: CLASSIC DARK (по умолчанию) --- */
+        :root, body.theme-dark {
             --bg-main: #0f0f11;
             --bg-monitor: #17171a;
             --border-monitor: #26262a;
@@ -24,34 +25,36 @@
             --shadow: 0 4px 12px rgba(0,0,0,0.4);
             --radius-monitor: 8px;
             --radius-btn: 6px;
+            --font-main: 'Inter', sans-serif;
         }
 
-        /* --- ТЕМА 2: ARCTIC GLASS --- */
-        body.theme-glass {
-            --bg-main: radial-gradient(circle at top left, #1a1f2b 0%, #0a0c10 100%);
-            --bg-monitor: rgba(255, 255, 255, 0.04);
-            --border-monitor: rgba(255, 255, 255, 0.1);
-            --border-btn: rgba(255, 255, 255, 0.12);
-            --text-main: #e0e6ed;
-            --text-muted: #8ba1b5;
-            --text-btn: #9fb3c8;
-            --text-btn-hover: #fff;
-            --accent-red: #ff8a8a;
-            --accent-blue: #8ab4ff;
-            --accent-gold: #e6c86e;
-            --btn-bg: rgba(255, 255, 255, 0.03);
-            --btn-bg-hover: rgba(255, 255, 255, 0.08);
-            --blur: 12px;
-            --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-            --radius-monitor: 14px;
+        /* --- ТЕМА 2: SWISS LIGHT (новый светлый скин) --- */
+        body.theme-swiss {
+            --bg-main: #f4f5f7;
+            --bg-monitor: #ffffff;
+            --border-monitor: #e5e5ea;
+            --border-btn: transparent;
+            --text-main: #1a1a1a;
+            --text-muted: #8e8e93;
+            --text-btn: #1a1a1a;
+            --text-btn-hover: #000;
+            --accent-red: #e63946;
+            --accent-blue: #457b9d;
+            --accent-gold: #f4a261;
+            --btn-bg: #ffffff;
+            --btn-bg-hover: #fdfdfd;
+            --blur: 0px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0,0,0,0.02);
+            --radius-monitor: 16px;
             --radius-btn: 10px;
+            --font-main: 'Manrope', sans-serif;
         }
 
         /* --- ОБЩИЕ СТИЛИ --- */
         body { 
             background: var(--bg-main); 
             color: var(--text-main); 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+            font-family: var(--font-main); 
             padding: 10px; 
             margin: 0 auto;
             width: 300px; 
@@ -77,9 +80,17 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+        /* Для светлой темы заголовок крупнее и жирнее */
+        body.theme-swiss h3 {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
         }
 
-        /* Красивая кнопка переключения темы (иконка) */
+        /* Кнопка переключения темы (иконка) */
         #theme-toggle {
             background: transparent;
             border: 1px solid var(--border-btn);
@@ -94,20 +105,18 @@
             transition: all 0.2s ease;
             padding: 0;
         }
-        
+        body.theme-swiss #theme-toggle {
+            border-color: #e5e5ea;
+            background: #fff;
+            color: #8e8e93;
+        }
         #theme-toggle:hover {
             color: var(--text-btn-hover);
             border-color: var(--text-btn-hover);
             background: var(--btn-bg-hover);
-            transform: rotate(15deg); /* Легкий поворот при наведении */
+            transform: rotate(15deg);
         }
-
-        /* Иконка палитры */
-        #theme-toggle svg {
-            width: 14px;
-            height: 14px;
-            fill: currentColor;
-        }
+        #theme-toggle svg { width: 14px; height: 14px; fill: currentColor; }
 
         /* Монитор */
         .monitor {
@@ -119,6 +128,12 @@
             padding: 10px 12px;
             margin-bottom: 14px;
             box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        /* В светлой теме убираем внутреннюю тень */
+        body.theme-swiss .monitor {
+            box-shadow: var(--shadow);
+            padding: 14px;
         }
         
         .monitor-title {
@@ -129,6 +144,10 @@
             letter-spacing: 1px;
             text-align: center;
             margin-bottom: 8px;
+        }
+        body.theme-swiss .monitor-title {
+            font-size: 9px;
+            margin-bottom: 10px;
         }
 
         /* Имена */
@@ -143,11 +162,15 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        body.theme-swiss .mon-names { font-weight: 800; font-size: 13px; }
+        
         .mon-red { color: var(--accent-red); text-shadow: 0 0 6px rgba(255, 138, 138, 0.4); }
-        body:not(.theme-glass) .mon-red { text-shadow: none; }
+        body.theme-dark .mon-red { text-shadow: none; }
+        body.theme-swiss .mon-red { text-shadow: none; }
         
         .mon-blue { color: var(--accent-blue); text-align: right; text-shadow: 0 0 6px rgba(138, 180, 255, 0.4); }
-        body:not(.theme-glass) .mon-blue { text-shadow: none; }
+        body.theme-dark .mon-blue { text-shadow: none; }
+        body.theme-swiss .mon-blue { text-shadow: none; }
 
         .mon-regions {
             display: flex;
@@ -159,6 +182,7 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        body.theme-swiss .mon-regions { font-size: 10px; font-weight: 500; margin-bottom: 12px; }
 
         /* Центр */
         .mon-center-row {
@@ -169,9 +193,16 @@
             border-top: 1px solid var(--border-monitor);
             padding-top: 8px;
         }
+        body.theme-swiss .mon-center-row { border-top-color: #f0f0f0; padding-top: 10px;}
+        
         .mon-bout { font-weight: 600; color: var(--text-main); }
+        body.theme-swiss .mon-bout { font-weight: 700; }
+        
         .mon-weight { color: var(--accent-gold); font-weight: 600; text-align: center; flex-grow: 1; }
+        body.theme-swiss .mon-weight { font-weight: 800; }
+        
         .mon-round { color: var(--accent-gold); font-weight: 600; text-align: right; }
+        body.theme-swiss .mon-round { font-weight: 800; }
 
         .monitor-hidden { 
             text-align: center; 
@@ -184,6 +215,13 @@
             padding: 4px;
             border-radius: 6px;
         }
+        body.theme-swiss .monitor-hidden {
+            font-size: 10px;
+            font-weight: 700;
+            background: #fff0f0;
+            padding: 6px;
+            border-radius: 8px;
+        }
 
         /* Сетка кнопок */
         .grid {
@@ -192,35 +230,64 @@
             gap: 8px;
             margin-bottom: 8px;
         }
+        body.theme-swiss .grid { gap: 10px; }
 
-        /* Кнопки */
+        /* Кнопки (Базовые стили для темной темы) */
         button { 
             width: 100%; 
             padding: 10px 2px; 
             font-size: 11px;  
             font-weight: 500;
+            font-family: var(--font-main);
             cursor: pointer;
             border: 1px solid var(--border-btn);
             border-radius: var(--radius-btn); 
             white-space: nowrap; 
             color: var(--text-btn);
             background: var(--btn-bg);
-            transition: all 0.2s ease;
+            transition: all 0.15s ease-in-out;
             overflow: hidden;
             text-overflow: ellipsis;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
         }
 
-        button:hover {
+        /* Анимации для темной темы */
+        body.theme-dark button:hover {
             border-color: var(--text-btn-hover);
             color: var(--text-btn-hover);
             background: var(--btn-bg-hover);
         }
-        button:active { transform: scale(0.98); }
+        body.theme-dark button:active { transform: scale(0.98); }
+
+        /* --- Стили и анимации для СВЕТЛОЙ (Swiss) темы --- */
+        body.theme-swiss button {
+            border: none;
+            font-weight: 700;
+            color: var(--text-btn);
+            background: var(--btn-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        /* Hover эффект (приподнимается) */
+        body.theme-swiss button:hover { 
+            background: var(--btn-bg-hover);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Active эффект (вдавливается) */
+        body.theme-swiss button:active { 
+            transform: translateY(1px); 
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            background: #f0f0f5;
+        }
+
         .full-width { grid-column: span 2; }
 
-        /* Главная кнопка */
-        #btn-next-bout  { 
+        /* Главная кнопка (NEXT BOUT) */
+        #btn-next-bout { 
             border-color: var(--accent-red);
             color: var(--accent-red);
             padding: 12px 2px; 
@@ -228,20 +295,36 @@
             font-weight: 700; 
             box-shadow: 0 0 15px rgba(255, 59, 48, 0.15);
         }
-        body.theme-glass #btn-next-bout {
-            border-color: rgba(138, 180, 255, 0.4); 
-            color: #cdd9e5; 
-            background: rgba(138, 180, 255, 0.1);
-            box-shadow: 0 0 15px rgba(138, 180, 255, 0.15), inset 0 0 10px rgba(138, 180, 255, 0.05);
+        body.theme-dark #btn-next-bout:hover { background: rgba(255, 59, 48, 0.1); }
+        
+        body.theme-swiss #btn-next-bout {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 14px 2px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(26, 26, 26, 0.3);
         }
-        #btn-next-bout:hover {
-            background: rgba(255, 59, 48, 0.1);
+        body.theme-swiss #btn-next-bout:hover {
+            background: #2d2d2d;
+            box-shadow: 0 6px 14px rgba(26, 26, 26, 0.4);
+            transform: translateY(-1px);
         }
-        body.theme-glass #btn-next-bout:hover {
-            background: rgba(138, 180, 255, 0.2); 
-            border-color: #8ab4ff; 
-            color: #fff; 
+        body.theme-swiss #btn-next-bout:active {
+            background: #000;
+            transform: translateY(1px);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
         }
+
+        /* Кнопка раунда +1 */
+        #btn-next-round { border-color: var(--accent-blue); color: var(--accent-blue); }
+        body.theme-swiss #btn-next-round { background: #e0fbfc; color: #0077b6; }
+        body.theme-swiss #btn-next-round:hover { background: #caf0f8; box-shadow: 0 4px 8px rgba(202, 240, 248, 0.6); }
+
+        /* Кнопка HIDE/SHOW */
+        #btn-toggle-overlay { border-color: var(--border-btn); color: var(--text-muted); }
+        body.theme-swiss #btn-toggle-overlay { background: #ffffff; border: 1px solid #e5e5ea; }
+        body.theme-swiss #btn-toggle-overlay:hover { color: #1a1a1a; border-color: #d1d1d6; }
 
         .status { 
             margin-top: 8px; 
@@ -253,13 +336,13 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
+        body.theme-swiss .status { font-weight: 700; }
     </style>
 </head>
 <body class="theme-dark">
 
     <div class="header">
         <h3>Control</h3>
-        <!-- Красивая кнопка-иконка -->
         <button id="theme-toggle" title="Сменить тему">
             <svg viewBox="0 0 24 24">
                 <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
@@ -303,7 +386,7 @@
         const API_URL = 'https://script.google.com/macros/s/AKfycbwYoTvC2zHZ7MCZVnQcZa0AkZXuwDin0tAbjH_Mwjex3kVRTeOIxStTppf5dyes8BLe/exec'; 
         
         // --- Переключение тем ---
-        const themes = ['theme-dark', 'theme-glass'];
+        const themes = ['theme-dark', 'theme-swiss'];
         let currentThemeIndex = 0;
         const bodyEl = document.body;
         const toggleBtn = document.getElementById('theme-toggle');
@@ -338,7 +421,11 @@
                 statusEl.textContent = 'ERROR';
                 statusEl.style.color = '#ff3b30';
             }
-            setTimeout(() => { statusEl.textContent = 'READY'; statusEl.style.color = 'var(--text-muted)'; }, 2000);
+            setTimeout(() => { 
+                statusEl.textContent = 'READY'; 
+                // Возвращаем цвет в зависимости от темы
+                statusEl.style.color = document.body.classList.contains('theme-swiss') ? '#8e8e93' : '#666'; 
+            }, 2000);
         }
         
         async function fetchMonitorData() {
