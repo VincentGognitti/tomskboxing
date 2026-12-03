@@ -120,18 +120,27 @@
             width: 48%;
             white-space: nowrap;
             overflow: hidden;
+            text-align: left;
         }
+        .mon-names span:last-child { text-align: right; }
         
-        .mon-red { color: var(--accent-red); text-shadow: 0 0 6px rgba(255, 138, 138, 0.4); text-align: left; }
+        .mon-red { color: var(--accent-red); text-shadow: 0 0 6px rgba(255, 138, 138, 0.4); }
         body.theme-dark .mon-red { text-shadow: none; }
         body.theme-swiss .mon-red { text-shadow: none; }
         
-        .mon-blue { color: var(--accent-blue); text-align: right; text-shadow: 0 0 6px rgba(138, 180, 255, 0.4); }
+        .mon-blue { color: var(--accent-blue); text-shadow: 0 0 6px rgba(138, 180, 255, 0.4); }
         body.theme-dark .mon-blue { text-shadow: none; }
         body.theme-swiss .mon-blue { text-shadow: none; }
 
         .mon-regions { display: flex; justify-content: space-between; color: var(--text-muted); margin-bottom: 8px; }
-        .mon-regions span { display: block; width: 48%; white-space: nowrap; overflow: hidden; }
+        .mon-regions span { 
+            display: block; 
+            width: 48%; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-align: left;
+        }
+        .mon-regions span:last-child { text-align: right; }
         body.theme-swiss .mon-regions { margin-bottom: 12px; }
 
         /* Центр */
