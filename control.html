@@ -107,14 +107,18 @@
             box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.05);
             transition: all 0.3s ease;
         }
-        body.theme-swiss .monitor { box-shadow: var(--shadow); padding: 16px; }
+        body.theme-swiss .monitor { 
+            box-shadow: var(--shadow); 
+            padding: 16px; 
+            border: none; /* В светлой теме убираем рамку, оставляем только тень */
+        }
         
         .monitor-title { 
             font-size: 8px; font-weight: 700; color: var(--text-muted); 
             text-transform: uppercase; letter-spacing: 1px; 
             text-align: center; margin-bottom: 8px; 
         }
-        body.theme-swiss .monitor-title { font-size: 9px; margin-bottom: 12px; }
+        body.theme-swiss .monitor-title { font-size: 9px; margin-bottom: 14px; letter-spacing: 1.5px; }
 
         /* --- БЛОК БОЙЦОВ (разные стили для тем) --- */
         
@@ -123,22 +127,34 @@
             margin-bottom: 8px;
         }
 
-        /* Светлая тема - красивый блок с подложкой */
+        /* Светлая тема - стильный блок с тенью и акцентами */
         body.theme-swiss .fighters-block {
-            background: #fafafa;
+            background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0f0f5;
             border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
             position: relative;
             overflow: hidden;
         }
 
-        /* Исчезающая полоска сверху (только для светлой темы) */
+        /* Красный блик слева */
         body.theme-swiss .fighters-block::before {
             content: '';
             position: absolute;
-            top: 0; left: 10%; right: 10%; height: 2px;
-            background: linear-gradient(90deg, transparent, #e5e5ea, transparent);
+            left: 0; top: 20%; bottom: 20%; width: 3px;
+            background: linear-gradient(180deg, transparent, var(--accent-red), transparent);
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Синий блик справа */
+        body.theme-swiss .fighters-block::after {
+            content: '';
+            position: absolute;
+            right: 0; top: 20%; bottom: 20%; width: 3px;
+            background: linear-gradient(180deg, transparent, var(--accent-blue), transparent);
+            border-radius: 4px 0 0 4px;
         }
 
         .mon-names { 
@@ -148,7 +164,7 @@
             line-height: 1.1; 
             margin-bottom: 2px; 
         }
-        body.theme-swiss .mon-names { font-weight: 800; margin-bottom: 4px; }
+        body.theme-swiss .mon-names { font-weight: 800; margin-bottom: 6px; }
         
         .mon-names span {
             display: block;
@@ -167,18 +183,6 @@
         body.theme-dark .mon-blue { text-shadow: none; }
         body.theme-swiss .mon-blue { text-shadow: none; }
 
-        /* Разделитель (только для светлой темы) */
-        .divider {
-            display: none; /* Скрыт в темной теме */
-        }
-        body.theme-swiss .divider {
-            display: block;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #e5e5ea 20%, #e5e5ea 80%, transparent);
-            margin: 6px 0;
-            width: 100%;
-        }
-
         .mon-regions { 
             display: flex; 
             justify-content: space-between; 
@@ -186,7 +190,7 @@
             margin-bottom: 8px; 
             font-size: 9px;
         }
-        body.theme-swiss .mon-regions { font-size: 10px; font-weight: 500; margin-bottom: 0; }
+        body.theme-swiss .mon-regions { font-size: 10px; font-weight: 600; margin-bottom: 0; opacity: 0.85; }
         
         .mon-regions span { 
             display: block; 
@@ -207,8 +211,8 @@
             padding-top: 8px; 
         }
         body.theme-swiss .mon-center-row { 
-            border-top-color: #f0f0f0; 
-            padding-top: 12px; 
+            border-top: none; /* В светлой теме убираем верхнюю линию */
+            padding-top: 4px; 
             font-size: 11px;
         }
         
@@ -283,9 +287,6 @@
                 <span class="mon-red" id="mon-red">—</span>
                 <span class="mon-blue" id="mon-blue">—</span>
             </div>
-            
-            <!-- Линия-разделитель (появится только в светлой теме) -->
-            <div class="divider"></div>
             
             <div class="mon-regions">
                 <span id="mon-red-region"></span>
