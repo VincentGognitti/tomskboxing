@@ -56,7 +56,7 @@
             font-family: var(--font-main); 
             padding: 10px; 
             margin: 0 auto;
-            width: 300px; 
+            width: 350px; /* Изменено с 300 на 350 */
             box-sizing: border-box;
             font-size: 12px;
             -webkit-font-smoothing: antialiased;
@@ -110,7 +110,7 @@
         body.theme-swiss .monitor { 
             box-shadow: var(--shadow); 
             padding: 16px; 
-            border: none; /* В светлой теме убираем рамку, оставляем только тень */
+            border: none;
         }
         
         .monitor-title { 
@@ -120,14 +120,11 @@
         }
         body.theme-swiss .monitor-title { font-size: 9px; margin-bottom: 14px; letter-spacing: 1.5px; }
 
-        /* --- БЛОК БОЙЦОВ (разные стили для тем) --- */
-        
-        /* Темная тема - простой блок */
+        /* --- БЛОК БОЙЦОВ --- */
         .fighters-block {
             margin-bottom: 8px;
         }
 
-        /* Светлая тема - стильный блок с тенью и акцентами */
         body.theme-swiss .fighters-block {
             background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
@@ -139,23 +136,7 @@
             overflow: hidden;
         }
 
-        /* Красный блик слева */
-        body.theme-swiss .fighters-block::before {
-            content: '';
-            position: absolute;
-            left: 0; top: 20%; bottom: 20%; width: 3px;
-            background: linear-gradient(180deg, transparent, var(--accent-red), transparent);
-            border-radius: 0 4px 4px 0;
-        }
-
-        /* Синий блик справа */
-        body.theme-swiss .fighters-block::after {
-            content: '';
-            position: absolute;
-            right: 0; top: 20%; bottom: 20%; width: 3px;
-            background: linear-gradient(180deg, transparent, var(--accent-blue), transparent);
-            border-radius: 4px 0 0 4px;
-        }
+        /* Цветные полосы удалены */
 
         .mon-names { 
             display: flex; 
@@ -211,7 +192,7 @@
             padding-top: 8px; 
         }
         body.theme-swiss .mon-center-row { 
-            border-top: none; /* В светлой теме убираем верхнюю линию */
+            border-top: none;
             padding-top: 4px; 
             font-size: 11px;
         }
@@ -270,7 +251,7 @@
 <body class="theme-dark">
 
     <div class="header">
-        <h3>Control</h3>
+        <h3>Stream Control</h3>
         <button id="theme-toggle" title="Сменить тему">
             <svg viewBox="0 0 24 24">
                 <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
@@ -281,7 +262,6 @@
     <div class="monitor">
         <div class="monitor-title">Live</div>
         
-        <!-- Блок бойцов -->
         <div class="fighters-block">
             <div class="mon-names">
                 <span class="mon-red" id="mon-red">—</span>
@@ -294,7 +274,6 @@
             </div>
         </div>
         
-        <!-- Центральная строка -->
         <div class="mon-center-row">
             <span class="mon-bout" id="mon-bout">BOUT —</span>
             <span class="mon-weight" id="mon-weight">—</span>
@@ -339,7 +318,7 @@
             const newTheme = themes[currentThemeIndex];
             bodyEl.className = newTheme;
             localStorage.setItem('obsTheme', newTheme);
-            fetchMonitorData(); // Принудительно обновить шрифты при смене темы
+            fetchMonitorData();
         });
 
         // --- Автоподгонка шрифта ---
@@ -393,7 +372,6 @@
                 redRegionEl.textContent = d.redRegion || '';
                 blueRegionEl.textContent = d.blueRegion || '';
 
-                // Применяем автоподгонку
                 fitTextToBox(redNameEl, nameBaseSize);
                 fitTextToBox(blueNameEl, nameBaseSize);
                 fitTextToBox(redRegionEl, regionBaseSize);
@@ -418,7 +396,6 @@
             } catch (e) {}
         }
         
-        // Привязка кнопок
         document.getElementById('btn-next-bout').onclick  = () => sendCommand('nextBout');
         document.getElementById('btn-prev-bout').onclick  = () => sendCommand('prevBout');
         document.getElementById('btn-next-round').onclick = () => sendCommand('nextRound');
